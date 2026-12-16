@@ -1,6 +1,9 @@
 import 'package:ai39b/profile_screen.dart';
 import 'package:flutter/material.dart';
 
+import 'homescreen.dart';
+import 'package:ai39b/dashboard/product_screen.dart';
+
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -25,18 +28,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
         controller: controller,
         scrollDirection: Axis.horizontal,
         children: [
-          Container(
-            height: 800,
-            color: Colors.red,
-            width: double.infinity,
-            child: Text("1"),
-          ),
-          Container(
-            height: 800,
-            color: Colors.grey,
-            width: double.infinity,
-            child: Text("1"),
-          ),
+         HomeScreen(),
+          ProductScreen(),
           Container(
             height: 800,
             color: Colors.green,
