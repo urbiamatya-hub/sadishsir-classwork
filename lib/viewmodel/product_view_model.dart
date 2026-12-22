@@ -26,20 +26,14 @@ class ProductViewModel extends ChangeNotifier {
   ProductModel? _product;
   ProductModel? get product => _product;
 
-  List<ProductModel> _allProducts = [];
-  List<ProductModel> get allProducts => _allProducts;
+  List<ProductModel>? _allProduct;
+  List<ProductModel>? get allProduct => _allProduct;
 
-  List<ProductModel> _searchResults = [];
-  List<ProductModel> get searchResults => _searchResults;
-
-  List<ProductModel> _categoryProducts = [];
-  List<ProductModel> get categoryProducts => _categoryProducts;
-
-  Future<bool> addProduct(String id, ProductModel model) async {
+  Future<bool> addProduct(ProductModel model) async {
     setLoading(true);
     setError(null);
     try {
-      await _productRepo.addProduct(id, model);
+      await _productRepo.addProduct(model);
       return true;
     } on Exception catch (e) {
       setError(e.toString());
@@ -49,11 +43,11 @@ class ProductViewModel extends ChangeNotifier {
     }
   }
 
-  Future<bool> editProduct(String id, ProductModel model) async {
+  Future<bool> editProduct(ProductModel model) async {
     setLoading(true);
     setError(null);
     try {
-      await _productRepo.editProduct(id, model);
+      await _productRepo.editProduct(model);
       return true;
     } on Exception catch (e) {
       setError(e.toString());
@@ -68,7 +62,7 @@ class ProductViewModel extends ChangeNotifier {
     setError(null);
     try {
       await _productRepo.deleteProduct(id);
-      _allProducts.removeWhere((p) => p.id == id);
+      _allProduct?.removeWhere((p) => p.id == id);
       return true;
     } on Exception catch (e) {
       setError(e.toString());
@@ -91,40 +85,14 @@ class ProductViewModel extends ChangeNotifier {
     }
   }
 
-  Future<void> getProductsByCategory(String category) async {
+  Future<void> getAllProduct() async {
     setLoading(true);
     setError(null);
     try {
-      _categoryProducts = await _productRepo.getProductsByCategory(category);
+      _allProduct = await _productRepo.getAllProduct();
     } on Exception catch (e) {
       setError(e.toString());
-      _categoryProducts = [];
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  Future<void> getAllProducts() async {
-    setLoading(true);
-    setError(null);
-    try {
-      _allProducts = await _productRepo.getAllProducts();
-    } on Exception catch (e) {
-      setError(e.toString());
-      _allProducts = [];
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  Future<void> searchProduct(String query) async {
-    setLoading(true);
-    setError(null);
-    try {
-      _searchResults = await _productRepo.searchProduct(query);
-    } on Exception catch (e) {
-      setError(e.toString());
-      _searchResults = [];
+      _allProduct = null;
     } finally {
       setLoading(false);
     }

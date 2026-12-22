@@ -1,43 +1,35 @@
 class ProductModel {
-
-  String? id;
-  String productName;
-  String price;
-  String? quantity;
-  String expiry;
-  String manufacture;
-  String? category;
+  String id;
+  String name;
+  String? image;
+  double price;
+  String description;
 
   ProductModel({
-    this.id,
-    required this.productName,
+    required this.id,
+    required this.name,
+    this.image,
     required this.price,
-    this.quantity,
-    required this.expiry,
-    required this.manufacture,
-    this.category,
+    required this.description,
   });
 
   Map<String, dynamic> toMap() {
     return {
-      'productName': productName,
+      'id': id,
+      'name': name,
+      'image': image,
       'price': price,
-      'quantity': quantity,
-      'expiry': expiry,
-      'manufacture': manufacture,
-      'category': category,
+      'description': description,
     };
   }
 
-  factory ProductModel.fromMap(Map<String, dynamic> map, {String? id}) {
+  factory ProductModel.fromMap(Map<String, dynamic> map) {
     return ProductModel(
-      id: id,
-      productName: map['productName'] as String,
-      price: map['price'] as String,
-      quantity: map['quantity'] as String?,
-      expiry: map['expiry'] as String,
-      manufacture: map['manufacture'] as String,
-      category: map['category'] as String?,
+      id: map['id'] ?? '',
+      name: map['name'] ?? '',
+      image: map['image'] as String,
+      price: (map['price'] as num).toDouble(),
+      description: map['description'] ?? '',
     );
   }
 }
