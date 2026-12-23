@@ -129,7 +129,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   description: descController.text,
                   image: imageVm.imageUrl,
                 );
-                final success = await vm.updateProduct(model);
+                final success = await vm.editProduct(model);
                 if (success) {
                   Navigator.pop(context);
                 } else {
