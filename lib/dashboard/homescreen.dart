@@ -1,4 +1,5 @@
 import 'package:ai39b/viewmodel/product_view_model.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -70,14 +71,17 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.only(right: 10),
                   child: Column(
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(100),
-                        child: Image.asset(
-                          "assets/images/apple.png",
-                          height: 70,
-                          width: 70,
-                          fit: BoxFit.cover,
+                      CachedNetworkImage(
+                        height: 100,
+                        width: 100,
+                        imageUrl: 'https://res.cloudinary.com/fwkmnfwo/image/upload/v1798002210/products/offp4vtra8so8ap4anrn.jpg',
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) =>
+                        const Center(
+                          child: CircularProgressIndicator(),
                         ),
+                        errorWidget: (context, url, error) =>
+                        const Icon(Icons.error),
                       ),
                       Text(vm.allProduct![i].name),
                     ],
@@ -107,7 +111,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     leading: ClipRRect(
                       borderRadius: BorderRadius.circular(100),
                       child: Image.asset(
-                        "assets/images/apple.png",
+                        "https://res.cloudinary.com/fwkmnfwo/image/upload/v1798002210/products/offp4vtra8so8ap4anrn.jpg",
                         height: 50,
                         width: 50,
                         fit: BoxFit.cover,
@@ -124,7 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     trailing: Icon(Icons.more_horiz_sharp),
                   ),
-                  Image.asset("assets/images/apple.png"),
+                  Image.asset("https://res.cloudinary.com/fwkmnfwo/image/upload/v1798002210/products/offp4vtra8so8ap4anrn.jpg"),
                 ],
               );
             },

@@ -3,7 +3,11 @@ import 'package:ai39b/view/model/product_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ProductRepoImpl implements ProductRepo {
-  final FirebaseFirestore firestore = FirebaseFirestore.instance;
+  final FirebaseFirestore firestore;
+  ProductRepoImpl ({FirebaseFirestore?db})
+  : firestore = db ?? FirebaseFirestore.instance;
+  late final CollectionReference <Map<String, dynamic>> collection = firestore.collection('Product');
+  //final FirebaseFirestore firestore = FirebaseFirestore.instance;
 
   @override
   Future<void> addProduct(ProductModel model) async {

@@ -95,9 +95,24 @@ class _AddProductScreenState extends State<AddProductScreen> {
               child: _buildImagePreview(imageVm),
             ),
           ),
-          TextFormField(controller: nameController),
-          TextFormField(controller: priceController),
-          TextFormField(controller: descController),
+          TextFormField(
+              controller: nameController,
+              decoration: InputDecoration(
+                hint: Text("Name")
+              ),
+          ),
+          TextFormField(
+              controller: priceController,
+              decoration: InputDecoration(
+                hint: Text("Price")
+               ),
+          ),
+          TextFormField(
+              controller: descController,
+              decoration: InputDecoration(
+                hint: Text("Description")
+              ),
+          ),
 
           ElevatedButton(
             onPressed: () async {
