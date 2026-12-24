@@ -1,3 +1,4 @@
+import 'package:ai39b/calculator_screen.dart';
 import 'package:ai39b/repo/image_repo.dart';
 import 'package:ai39b/repo/image_repo_impl.dart';
 import 'package:ai39b/repo/product_repo.dart';
@@ -70,7 +71,7 @@ class MyApp extends StatelessWidget {
           // tested with just a hot reload.
           colorScheme: .fromSeed(seedColor: Colors.deepPurple),
         ),
-        home: SplashScreen(),
+        home: CalculatorScreen(),
       ),
     );
   }
